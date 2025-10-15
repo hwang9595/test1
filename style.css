@@ -1,0 +1,140 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  background: #0d0d0d;
+  color: #fff;
+}
+
+/* ======= Header ======= */
+header {
+  position: relative;
+  width: 100%;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* ======= Бургер ======= */
+.burger {
+  position: relative;
+  width: 35px;
+  height: 25px;
+  cursor: pointer;
+  z-index: 100;
+}
+
+.burger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: white;
+  border-radius: 4px;
+  transition: 0.4s;
+}
+
+.burger span:nth-child(1) { top: 0; }
+.burger span:nth-child(2) { top: 10px; }
+.burger span:nth-child(3) { top: 20px; }
+
+.burger.active span:nth-child(1) {
+  transform: rotate(45deg);
+  top: 10px;
+}
+.burger.active span:nth-child(2) {
+  opacity: 0;
+}
+.burger.active span:nth-child(3) {
+  transform: rotate(-45deg);
+  top: 10px;
+}
+
+/* ======= Меню ======= */
+.menu {
+  position: absolute;
+  top: 60px;
+  right: 25px;
+  display: flex;
+  flex-direction: column;
+  background: #111;
+  padding: 15px 20px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(-15px);
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.menu a {
+  text-decoration: none;
+  color: white;
+  padding: 10px 0;
+  transition: 0.2s;
+}
+
+.menu a:hover {
+  color: #f39c12;
+}
+
+.search_box input {
+  border-radius:20px; 
+  padding:3px 8px;
+  display: block;
+  position: absolute;
+  right: 200px;
+  top: 10px;
+}
+.search_box button{
+  display: block;
+  position: absolute;
+  right: 175px;
+  top: 10px;
+}
+
+.menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ======= Контент ======= */
+.section_1 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.anime-card {
+  background: #1a1a1a;
+  border-radius: 10px;
+  width: 180px;
+  text-align: center;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(255,255,255,0.05);
+}
+
+.anime-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+.anime-card img {
+  width: 100%;
+  border-radius: 10px 10px 0 0;
+}
+
+.anime-card h3 {
+  font-size: 15px;
+  margin: 8px 0 4px;
+}
+
+.anime-card p {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 10px;
+}
